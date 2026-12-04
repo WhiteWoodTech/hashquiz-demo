@@ -24,6 +24,8 @@ decks/
   culture-geek/        #   tech history, and life in a tech team
   histoire-tech/
   open-space-tech/
+  petits-curieux/
+    index.hashquiz.md  # 20 easy questions for 8-year-old children, playable solo
   tech-rocks-jour-1/
     index.hashquiz.md  # 20 questions on the first day of the Tech Rocks Summit 2026, playable solo
   tech-rocks-jour-2/
@@ -116,6 +118,7 @@ The other decks are examples to play or copy:
 | [`tech-fundamentals`](decks/tech-fundamentals/index.hashquiz.md) | 2 or 3 questions on each tech basic: terminal, bash, Git, JSON / YAML / Markdown, HTML, APIs, databases, Docker, CI/CD, code checks, observability, cloud, scraping and no-code |
 | [`ai-dev`](decks/ai-dev/index.hashquiz.md) | Question selection: `max-questions: 12` and `target-difficulty: hard` draw 12 of the 24 questions for each game, mostly hard ones, and `one-shoot: true` makes the first answer final |
 | [`web-annees-2000`](decks/web-annees-2000/index.hashquiz.md), [`retrogaming`](decks/retrogaming/index.hashquiz.md), [`culture-geek`](decks/culture-geek/index.hashquiz.md), [`histoire-tech`](decks/histoire-tech/index.hashquiz.md), [`open-space-tech`](decks/open-space-tech/index.hashquiz.md) | General-audience decks for an afterwork: 10 to 15 light, nostalgic questions each, on the 2000s web, retro gaming, geek films and series, tech history, and startup culture and team rituals |
+| [`petits-curieux`](decks/petits-curieux/index.hashquiz.md) | A deck for 8-year-old children: 20 short questions with no trick answers on animals, nature, space, the human body and the world, with a 30-second timer |
 | [`tech-rocks-jour-1`](decks/tech-rocks-jour-1/index.hashquiz.md), [`tech-rocks-jour-2`](decks/tech-rocks-jour-2/index.hashquiz.md) | Event recap decks: 20 questions each, written from the talk notes of the two days of the Tech Rocks Summit 2026 (keynote, legacy modernization, voice agents, AI in the public sector and the media, agent security, build vs buy, digital sovereignty) |
 
 ## Step 3. Check and play locally
