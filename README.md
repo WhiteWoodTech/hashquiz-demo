@@ -200,10 +200,14 @@ each push redeploys the site.
 
 ## Going further
 
+- **Quiz pages**: every deck has its own page, `/quiz/<slug>` (e.g. `/quiz/retrogaming` for
+  `decks/retrogaming/index.hashquiz.md`), with a toggle between solo and joining a room, and a « Créer un salon »
+  button that opens the host on that quiz. The home lists the solo decks and the most used tags, `/quiz` lists
+  every deck, `/tags/<tag>` the decks of a tag. No page shows a question or an answer.
+
 - **Solo mode**: a deck with `solo: true` can also be played alone, with a leaderboard, like
-  [`genai-introduction`](decks/genai-introduction/index.hashquiz.md). The player home lists it
-  under the join form, and its host card shows **Jouer en solo**. Each solo deck has its own link,
-  `/solo/<slug>` (e.g. `/solo/retrogaming` for `decks/retrogaming/index.hashquiz.md`). Locally,
+  [`genai-introduction`](decks/genai-introduction/index.hashquiz.md): its page opens in solo mode and the run plays
+  on `/quiz/<slug>/solo`. Locally,
   `bun run dev decks` (the folder, not a single file) serves it with no setup and keeps the runs in `.hashquiz/solo.db`. Online, it needs the
   HashQuiz schema in Supabase, which one command deploys once the site is live (it needs the
   [Supabase CLI](https://supabase.com/docs/guides/cli), and `SUPABASE_ACCESS_TOKEN` and
@@ -214,26 +218,13 @@ each push redeploys the site.
   ```
 
 - **Search engines and link previews**: the build copies everything in `public/` to the site root, like
-  [`public/llms.txt`](public/llms.txt), a short summary that AI assistants read (its quiz links point to the
-  public quiz pages below, so turn `HASHQUIZ_CATALOG` on with it; it never links the deck files, which hold the
-  answers). Add a `sitemap.xml` or your own
-  `og.png` (the image shown when a link is shared) the same way. Three optional variables complete it:
-  `HASHQUIZ_SITE_URL` (your public URL, for the canonical link and the share image),
-  `HASHQUIZ_LANG` (the language of your decks, e.g. `fr`) and `HASHQUIZ_INDEXABLE=true` (let search engines
-  index the player page and the host quiz list, which they skip by default). From `hashquiz@1.0.0-beta.13`, the
-  host list `/host/` and its tag pages `/host/tag/<tag>` (e.g. `/host/tag/conference`) carry the quiz titles and
-  descriptions in plain HTML, and `HASHQUIZ_INDEXABLE=true` opens them to search engines too (`robots.txt` and
-  `sitemap.xml` follow). Game screens are never indexed, and no page shows a question.
-
-- **Public quiz pages**: `HASHQUIZ_CATALOG=true` (from `hashquiz@1.0.0-beta.7`) also publishes plain HTML pages
-  that search engines and AI assistants read without JavaScript: `/quiz/` lists the decks, `/quiz/<slug>/` shows
-  one (description, tags, difficulty, links to host it or play it solo) and `/quiz/tag/<tag>/` groups them by tag.
-  No page shows a question or an answer. With `HASHQUIZ_SITE_URL` set, the build also writes a `sitemap.xml` and
-  declares it in `robots.txt`. Try it locally:
-
-  ```bash
-  HASHQUIZ_CATALOG=true bun run build   # then open dist/quiz/index.html
-  ```
+  [`public/llms.txt`](public/llms.txt), a short summary that AI assistants read (its quiz links point to the quiz
+  pages; it never links the deck files, which hold the answers). Add a `sitemap.xml` or your own
+  `og.png` (the image shown when a link is shared) the same way. Four optional variables complete it:
+  `HASHQUIZ_SITE_URL` (your public URL, for the canonical link, the share image and `sitemap.xml`),
+  `HASHQUIZ_LANG` (the language of your decks, e.g. `fr`), `HASHQUIZ_INDEXABLE=true` (let search engines index
+  the home, `/quiz`, the quiz pages and the tag pages) and `HASHQUIZ_HOST_INDEXABLE=true` (the same for the host
+  list `/host/` and its tag pages `/host/tag/<tag>`). Game screens are never indexed, and no page shows a question.
 
 - **Every option** of the CLI and the build: the
   [`hashquiz` package docs](https://github.com/WhiteWoodTech/hashquiz/blob/develop/docs/PACKAGE.md).
