@@ -5,11 +5,11 @@
     "": {
       "name": "hashquiz-decks",
       "devDependencies": {
-        "hashquiz": "^1.0.0-beta.16",
+        "hashquiz": "^1.0.0-beta.18",
       },
     },
   },
   "packages": {
-    "hashquiz": ["hashquiz@1.0.0-beta.16", "", { "bin": { "hashquiz": "bin/hashquiz.js" } }, "sha512-ku4m45AFe0J+NVXLQqCS9c8Dt5a1UaK3aO2HVLxLNI2bTVbNyFxVi3JF+cT3AHx37+xKt5cv/cgl5VJGGoPyFg=="],
+    "hashquiz": ["hashquiz@1.0.0-beta.18", "", { "bin": { "hashquiz": "bin/hashquiz.js" } }, "sha512-i3NvsPnPet7I9yDqzBFSILN/pnuH6SEwypQ+kwEPB/yeVXtuO/9fnFnc+H/GkGq+N3YPsnFQY0BphMfYrbBtXw=="],
   }
 }
